@@ -1,0 +1,59 @@
+Linux goes into the `recovery` partition (kernel) and a 64 GiB `linux` partition (root filesystem). Android keeps `boot` and everything else, and keeps working.
+
+## Before you start
+
+- [[Unlocking and backups]]: unlocked bootloader, stock partitions backed up.
+- A `linux` partition. **Creating it is not documented yet.** It shrinks `userdata`, which erases Android's data.
+- fastboot on your computer (on Windows, see the driver in [[Flash mode]]).
+
+## Prebuilt image
+
+Download from the [latest release](https://github.com/artillect/l16-linux/releases/latest):
+
+- `light-lfc-rootfs.img.xz`: the root filesystem
+- `light-lfc-boot.img`: the signed kernel image
+- `SHA256SUMS`
+
+```sh
+sha256sum -c SHA256SUMS
+xz -d light-lfc-rootfs.img.xz
+fastboot flash linux light-lfc-rootfs.img
+fastboot flash recovery light-lfc-boot.img
+fastboot reboot
+```
+
+`fastboot reboot` starts Android. Start Linux with `adb reboot recovery`, or with the camera unplugged, hold **Shutter** and **Power**.
+
+Log in as `user` with password `147147`, then change it right away (Settings, or `passwd` in a terminal). The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
+
+## Building it yourself
+
+You need [pmbootstrap](https://wiki.postmarketos.org/wiki/Pmbootstrap) on Linux or [WSL](#from-windows-wsl).
+
+```sh
+git clone https://github.com/artillect/l16-linux
+pmbootstrap init            # channel v26.06; any device for now
+l16-linux/pmaports/sync.sh  # copies the L16 packages into pmbootstrap's pmaports
+pmbootstrap init            # device light-lfc, UI phosh, init system openrc
+pmbootstrap install --single-partition
+```
+
+Only OpenRC is supported so far. `--single-partition` makes the image a bare filesystem, so `linux` itself becomes the root partition. Then, in [[Flash mode]]:
+
+```sh
+pmbootstrap flasher flash_rootfs    # to "linux"
+pmbootstrap flasher flash_kernel    # signed boot image to "recovery"
+fastboot reboot
+```
+
+### From Windows (WSL)
+
+pmbootstrap works in WSL 2. To let it reach the camera, share the camera with [usbipd-win](https://github.com/dorssel/usbipd-win) while it is in flash mode:
+
+```powershell
+usbipd list                          # the camera in flash mode is 18d1:d00d
+usbipd bind --busid <busid>          # once, as administrator
+usbipd attach --wsl --busid <busid>  # each time
+```
+
+If `attach` fails to load `vhci_hcd`, run `sudo modprobe vhci_hcd` in WSL first.
