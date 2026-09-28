@@ -10,7 +10,7 @@ Replacing Android entirely (Linux only) is not supported yet.
 
 ## Prebuilt image
 
-Download from the [latest release](https://github.com/artillect/l16-linux/releases/latest):
+Download from the newest [release](https://github.com/artillect/l16-linux/releases):
 
 - `light-lfc-rootfs.img.xz`: the root filesystem
 - `light-lfc-boot.img`: the signed kernel image
