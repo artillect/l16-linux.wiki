@@ -37,14 +37,21 @@ Reading partitions needs root. LightOS runs an old Android 6 kernel, so the [VIK
    ```
    Do the same for `boot`, `recovery`, `modem`, `system` and every other partition in `/dev/block/bootdevice/by-name/`, then copy the images to your computer with `adb pull`.
 
-### Permanent root (optional)
+### Permanent root (Magisk)
 
-To keep root in Android, patch your own `boot.img` from the backup with the [Magisk](https://github.com/topjohnwu/Magisk) app, then flash it:
+[[Making room for Linux]] needs lasting root in Android. Use **[Magisk 26.4](https://github.com/topjohnwu/Magisk/releases/tag/v26.4)**: it's the version this was done with, and the notes below are about it.
 
-```sh
-adb reboot bootloader
-fastboot flash boot magisk_patched.img
-fastboot reboot
-```
+1. Install the Magisk 26.4 APK on the camera (`adb install Magisk-v26.4.apk`).
+2. In the Magisk app, choose *Install → Select and Patch a File*, and pick the `boot.img` from your backup. It saves `magisk_patched-26400_*.img` in Downloads.
+3. Copy it to your computer and flash it:
+   ```sh
+   adb pull /sdcard/Download/magisk_patched-26400_XXXXX.img magisk_patched.img
+   adb reboot bootloader
+   fastboot flash boot magisk_patched.img
+   fastboot reboot
+   ```
+4. Open Magisk once more and let it finish its setup.
 
-Open Magisk once more to finish its setup. With Magisk, only the first raw block device opened in each `su -c` call can be read (run one `dd` per `su -c`), and Android's own `dd` can't handle large offsets (use `/sbin/.magisk/busybox/dd`).
+The community image `boot_magisk_1_3_5_1_hy.img` shared on Discord for LightOS 1.3.5.1 was checked against the official 1.3.5.1 boot image and Magisk 26.4: the kernel and the stock files are unchanged, and Magisk's files match the official APK. Patching your own backup gives the same result without trusting a download.
+
+With Magisk 26.4, only the first raw block device opened in each `su -c` call can be read or written (run one `dd` per `su -c`), and Android's own `dd` can't handle large offsets (use Magisk's `/sbin/.magisk/busybox/dd`).
