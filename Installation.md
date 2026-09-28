@@ -26,7 +26,16 @@ fastboot reboot
 
 `fastboot reboot` starts Android. Start Linux with `adb reboot recovery`, or with the camera unplugged, hold **Shutter** and **Power**.
 
-Log in as `user` with password `147147`, then change it right away (Settings, or `passwd` in a terminal). The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
+Log in as `user` with password `147147`, then change it right away (Settings, or `passwd` in a terminal).
+
+To use your own username instead of `user`: create the new account, give it the same groups, log out and back in as it, then remove `user`:
+
+```sh
+sudo adduser yourname
+for g in $(id -Gn user); do [ "$g" = user ] || sudo addgroup yourname "$g"; done
+# log out, log in as yourname, check that `sudo true` works, then:
+sudo deluser --remove-home user
+``` The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
 
 ## Building it yourself
 
