@@ -1,4 +1,6 @@
-Linux goes into the `recovery` partition (kernel) and a 64 GiB `linux` partition (root filesystem). Android keeps `boot` and everything else, and keeps working.
+The L16 **dual boots**: Linux is installed next to the stock LightOS, which keeps working. Linux's kernel goes into the `recovery` partition and its root filesystem into a 64 GiB `linux` partition; Android keeps `boot` and everything else.
+
+Replacing Android entirely (Linux only) is not supported yet.
 
 ## Before you start
 
@@ -38,7 +40,7 @@ pmbootstrap init            # device light-lfc, UI phosh, init system openrc
 pmbootstrap install --single-partition
 ```
 
-Only OpenRC is supported so far. `--single-partition` makes the image a bare filesystem, so `linux` itself becomes the root partition. Then, in [[Flash mode]]:
+Only OpenRC is supported so far. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto the `linux` partition. Then, in [[Flash mode]]:
 
 ```sh
 pmbootstrap flasher flash_rootfs    # to "linux"
