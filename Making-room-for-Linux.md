@@ -5,7 +5,7 @@ Linux needs its own partition, `linux`, next to Android's. This page takes 64 Gi
 
 ## You need
 
-- An unlocked bootloader and **Magisk root** in Android: see [[Unlocking and backups]]. (The temporary VIKIROOT root is untested for this.)
+- An unlocked bootloader and **Magisk 26.4** root in Android: see [[Unlocking and backups]]. (The temporary VIKIROOT root is untested for this.)
 - USB debugging on, and adb and fastboot on your computer.
 - Python 3 on your computer, and [`l16-gpt.py`](https://github.com/artillect/l16-linux/raw/main/tools/l16-gpt.py).
 
