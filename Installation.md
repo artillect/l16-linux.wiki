@@ -43,8 +43,8 @@ pmbootstrap install --single-partition
 Only OpenRC is supported so far. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto the `linux` partition. Then, in [[Flash mode]]:
 
 ```sh
-pmbootstrap flasher flash_rootfs    # to "linux"
-pmbootstrap flasher flash_kernel    # signed boot image to "recovery"
+pmbootstrap flasher flash_rootfs --partition linux
+pmbootstrap flasher flash_kernel --partition recovery
 fastboot reboot
 ```
 
