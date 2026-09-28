@@ -5,7 +5,7 @@ Replacing Android entirely (Linux only) is not supported yet.
 ## Before you start
 
 - [[Unlocking and backups]]: unlocked bootloader, stock partitions backed up.
-- A `linux` partition. **Creating it is not documented yet.** It shrinks `userdata`, which erases Android's data.
+- A `linux` partition: [[Making room for Linux]]. This erases Android's data.
 - fastboot on your computer (on Windows, see the driver in [[Flash mode]]).
 
 ## Prebuilt image

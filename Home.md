@@ -7,8 +7,9 @@ Mainline Linux and postmarketOS v26.06 (Phosh) on the Light L16 camera, dual-boo
 
 1. [[Flash mode]]: get the camera talking to your computer over fastboot.
 2. [[Unlocking and backups]]: unlock the bootloader and back up the stock partitions.
-3. [[Installation]]: flash the prebuilt image, or build it yourself.
-4. [[Using Linux]]: switching between Linux and Android, updates, first steps.
+3. [[Making room for Linux]]: add the `linux` partition (erases Android's data).
+4. [[Installation]]: flash the prebuilt image, or build it yourself.
+5. [[Using Linux]]: switching between Linux and Android, updates, first steps.
 
 Working on the port: [[Development]].
 

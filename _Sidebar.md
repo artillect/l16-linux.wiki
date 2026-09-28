@@ -2,6 +2,7 @@
 
 - [[Flash mode]]
 - [[Unlocking and backups]]
+- [[Making room for Linux]]
 - [[Installation]]
 - [[Using Linux]]
 - [[Development]]
