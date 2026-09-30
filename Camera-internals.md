@@ -19,36 +19,28 @@ The L16 has 16 camera modules behind three **camera ASICs** made by Light (stock
 | ASIC3 | C1 C3 C4 C6 | CSIPHY2 |
 
 ```mermaid
-flowchart LR
-    subgraph SoC["APQ8096"]
-        I2C["I2C (blsp2 i2c5)"]
-        IRQ["GPIO 123 (interrupt)"]
-        PHY0["CSIPHY0 → CSID0"]
-        PHY1["CSIPHY1 → CSID1"]
-        PHY2["CSIPHY2 → CSID2"]
-        ISPIF["ISPIF"]
-        V0["VFE0 RDI0 → /dev/video0<br/>preview"]
-        V1["VFE0 RDI1 → /dev/video1<br/>ASIC1 photos"]
-        V2["VFE0 RDI2 → /dev/video2<br/>ASIC2 photos"]
-        V3["VFE1 RDI0 → /dev/video3<br/>ASIC3 photos"]
+flowchart TB
+    subgraph ASICs["Camera ASICs"]
+        A1["ASIC1 · I2C 0x08<br/>A1 A5 B2 B4 B5 C5"]
+        A2["ASIC2<br/>A2 A3 A4 B1 B3 C2"]
+        A3["ASIC3<br/>C1 C3 C4 C6"]
     end
-    ASIC1["ASIC1 (I2C 0x08)<br/>A1 A5 B2 B4 B5 C5"]
-    ASIC2["ASIC2<br/>A2 A3 A4 B1 B3 C2"]
-    ASIC3["ASIC3<br/>C1 C3 C4 C6"]
-    I2C <-->|commands, message queue| ASIC1
-    ASIC1 -->|queue not empty| IRQ
-    ASIC1 <-->|relays commands| ASIC2
-    ASIC1 <-->|relays commands| ASIC3
-    ASIC1 -->|"4 lanes: VC0 preview, VC1 photos"| PHY0
-    ASIC2 -->|"4 lanes: VC1 photos"| PHY1
-    ASIC3 -->|"4 lanes: VC1 photos"| PHY2
-    PHY0 --> ISPIF
-    PHY1 --> ISPIF
-    PHY2 --> ISPIF
-    ISPIF --> V0
-    ISPIF --> V1
-    ISPIF --> V2
-    ISPIF --> V3
+    subgraph SoC["APQ8096"]
+        I2C["I2C bus, interrupt on GPIO 123"]
+        P0["CSIPHY0 · CSID0"]
+        P1["CSIPHY1 · CSID1"]
+        P2["CSIPHY2 · CSID2"]
+        V["ISPIF · VFE RDIs<br/>/dev/video0: preview<br/>/dev/video1-3: photos"]
+    end
+    I2C <-->|"commands, message queue"| A1
+    A1 <-->|relays| A2
+    A1 <-->|relays| A3
+    A1 -->|"VC0 preview, VC1 photos"| P0
+    A2 -->|"VC1 photos"| P1
+    A3 -->|"VC1 photos"| P2
+    P0 --> V
+    P1 --> V
+    P2 --> V
 ```
 
 Other facts:
@@ -62,7 +54,7 @@ Other facts:
 ## The Linux side
 
 ```mermaid
-flowchart TB
+flowchart LR
     App["l16-camera<br/>(or Snapshot, Megapixels)"]
     Gst["GStreamer libcamerasrc"]
     Lc["libcamera: simple pipeline + software ISP"]
