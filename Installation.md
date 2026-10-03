@@ -1,11 +1,15 @@
-The L16 **dual boots**: Linux is installed next to the stock LightOS, which keeps working. Linux's kernel goes into the `recovery` partition and its root filesystem into a 64 GiB `linux` partition; Android keeps `boot` and everything else.
+There are two ways to install Linux:
 
-Replacing Android entirely (Linux only) is not supported yet.
+- **Dual boot**: Linux is installed next to the stock LightOS, which keeps working. Linux's kernel goes into the `recovery` partition and its root filesystem into a 64 GiB `linux` partition; Android keeps `boot` and everything else.
+- **Linux only**: Linux replaces Android. Its kernel goes into `boot` and its root filesystem into `userdata`, so it gets all of the camera's storage and no repartitioning is needed. You can [go back to Android](#going-back-to-android) later.
+
+Both use the same image; Linux tells which one it is from the partition it was flashed to.
 
 ## Before you start
 
 - [[Unlocking and backups]]: unlocked bootloader, stock partitions backed up.
-- A `linux` partition: [[Making room for Linux]]. This erases Android's data.
+- For dual boot, a `linux` partition: [[Making room for Linux]]. This erases Android's data.
+- For Linux only, nothing more, but flashing it erases Android's data (photos, apps, settings). Copy off anything you want to keep first (`adb pull /sdcard/DCIM`).
 - fastboot on your computer (on Windows, see the driver in [[Flash mode]]).
 
 ## Prebuilt image
@@ -19,12 +23,33 @@ Download from the newest [release](https://github.com/artillect/l16-linux/releas
 ```sh
 sha256sum -c SHA256SUMS
 xz -d light-lfc-rootfs.img.xz
+```
+
+Then, in [[Flash mode]]:
+
+### Dual boot
+
+```sh
 fastboot flash linux light-lfc-rootfs.img
 fastboot flash recovery light-lfc-boot.img
 fastboot reboot
 ```
 
 `fastboot reboot` starts Android. Start Linux with `adb reboot recovery`, or with the camera unplugged, hold **Shutter** and **Power**.
+
+### Linux only
+
+```sh
+fastboot flash userdata light-lfc-rootfs.img
+fastboot flash boot light-lfc-boot.img
+fastboot reboot
+```
+
+The camera now starts Linux. `recovery` and flash mode are untouched.
+
+Coming from a dual-boot install, also run `fastboot erase misc` before `fastboot reboot`: dual boot leaves a note there that makes the camera start the old Linux in `recovery`.
+
+### First boot
 
 Log in as `user` with password `147147`, then change it right away (Settings, or `passwd` in a terminal).
 
@@ -37,7 +62,21 @@ for g in $(id -Gn user); do [ "$g" = user ] || sudo addgroup yourname "$g"; done
 sudo deluser --remove-home user
 ```
 
-The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
+The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected. SSH is off; see [[Using Linux|Using-Linux#ssh]].
+
+## Going back to Android
+
+From a Linux-only install, in [[Flash mode]]:
+
+```sh
+fastboot flash boot boot.img
+fastboot erase userdata
+fastboot reboot
+```
+
+For `boot.img`, use your Magisk-patched image from [[Unlocking and backups]], or the plain `boot.img` from the 1.3.5.1 update zip if you don't want root. Not the one from your backup if it's from an older LightOS version. Erasing `userdata` erases Linux and everything in it.
+
+Android sets itself up again; the first boot sits on the logo for a few minutes. With the Magisk-patched image, reinstall the Magisk app and let it finish its setup.
 
 ## Building it yourself
 
@@ -58,6 +97,8 @@ pmbootstrap flasher flash_rootfs --partition linux
 pmbootstrap flasher flash_kernel --partition recovery
 fastboot reboot
 ```
+
+For Linux only, use `--partition userdata` and `--partition boot` instead.
 
 ### From Windows (WSL)
 

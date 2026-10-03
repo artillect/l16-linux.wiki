@@ -1,9 +1,38 @@
 ## Switching between Linux and Android
 
+With dual boot:
+
 - A restart from Linux comes back to Linux.
 - The **Android** quick setting (pull down the top bar) restarts into the stock LightOS.
 - From Android, `adb reboot recovery` starts Linux. So does holding **Shutter** and **Power** with the USB cable unplugged.
 - Powering on normally starts Android.
+
+With Linux only, there is no Android to switch to; see [[Installation|Installation#going-back-to-android]] to bring it back.
+
+## SSH
+
+SSH is off on a new install. Change your password first, then:
+
+```sh
+sudo rc-update add sshd default
+sudo rc-service sshd start
+```
+
+The SSH switch in Settings (System) doesn't work: it only knows systemd, and this runs OpenRC.
+
+With the USB cable plugged in, the camera is at `172.16.42.1`: `ssh user@172.16.42.1`. To log in with a key instead of the password, from your computer:
+
+```sh
+ssh-copy-id user@172.16.42.1
+```
+
+On Windows, which has no `ssh-copy-id`, in PowerShell:
+
+```powershell
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@172.16.42.1 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+```
+
+After reinstalling, your computer warns that the camera's host key changed. Remove the old one with `ssh-keygen -R 172.16.42.1`.
 
 ## Updates
 
@@ -13,11 +42,11 @@ Installs use the [l16-linux package repository](https://artillect.github.io/l16-
 sudo apk upgrade
 ```
 
-Kernel updates are signed and written to `recovery` automatically.
+Kernel updates are signed and written automatically, to `recovery` with dual boot or `boot` with Linux only.
 
 ## Phone apps
 
-Phosh brings apps a camera has no use for. To remove them:
+The image leaves out Phosh's phone apps. On an install from before 0.1.0, remove them with:
 
 ```sh
 sudo apk del calls chatty
