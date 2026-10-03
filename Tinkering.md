@@ -82,12 +82,12 @@ sudo python3 ffrumble.py /dev/input/eventN 200
 
 ## Sleep and reboots
 
-- **Suspend on blank:** a few seconds after the screen blanks on battery, the camera suspends, like a phone. It doesn't suspend on external power. It's `light-lfc-suspend-on-blank`, started from `/etc/xdg/autostart`. Remove that file to keep the camera awake.
-- **Where a reboot goes:** in a dual-boot install, `/sys/module/reboot_mode/parameters/default_mode` picks it: `recovery` starts Linux (the default), `normal` starts Android. **Reboot to Android** in the app grid sets `normal` for one reboot.
+- **Suspend on blank:** a few seconds after the screen blanks on battery, the camera suspends, like a phone. It doesn't suspend on external power. It's `light-lfc-suspend-on-blank`, started from `/etc/xdg/autostart` (and, for the login screen, `/usr/share/phrog/autostart`). To keep your session awake, hide it with a file of your own that updates don't touch: `~/.config/autostart/light-lfc-suspend-on-blank.desktop` containing `[Desktop Entry]` and `Hidden=true`.
+- **Where a reboot goes:** in a dual-boot install, `/sys/module/reboot_mode/parameters/default_mode` picks it: `recovery` starts Linux (the default), `normal` starts Android. The **Android** quick setting (pull down the top bar) sets `normal` for one reboot.
 
 ## Camera
 
 - **Messages:** `echo 1 | sudo tee /sys/module/light_ccb/parameters/debug` logs every message to and from the camera ASICs in `dmesg`.
 - **Controls:** the camera's controls (exposure, ISO, EV, flash, focus area, zoom, metering, preview module) are V4L2 controls on its subdev. List them with `v4l2-ctl -d /dev/v4l-subdevN --list-ctrls`, where `N` is the subdev whose `/sys/class/video4linux/v4l-subdevN/name` says `light-ccb`.
-- **Scripted photos:** [l16-shoot](https://github.com/artillect/l16-linux/blob/main/tools/l16-shoot) takes photos from a script. `l16-shoot capture 28 DIR`, then `l16-shoot transfer DIR`, then `l16-lri-assemble OUT.lri DIR/asic*.raw`. It needs a preview running, in Snapshot for example. Not in the camera app, which keeps the transfer streams to itself.
+- **Scripted photos:** [l16-shoot](https://github.com/artillect/l16-linux/blob/main/tools/l16-shoot) takes photos from a script. `l16-shoot capture 28 DIR`, then `l16-shoot transfer DIR`, then `l16-lri-assemble OUT.lri DIR/asic*.raw`. It needs a preview running from another program, for example `gst-launch-1.0 libcamerasrc ! fakesink` in a second terminal. Not in the camera app, which keeps the transfer streams to itself (and PipeWire apps such as Snapshot don't see the cameras).
 - **App settings:** the camera app keeps its settings in `~/.config/l16-camera/settings`, one `key=value` per line.
