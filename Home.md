@@ -7,7 +7,7 @@ Mainline Linux and postmarketOS v26.06 (Phosh) on the Light L16 camera, dual-boo
 
 1. [[Flash mode]]: get the camera talking to your computer over fastboot.
 2. [[Unlocking and backups]]: back up, update LightOS to 1.3.5.1, unlock the bootloader, root with Magisk.
-3. [[Making room for Linux]]: add the `linux` partition (erases Android's data).
+3. [[Making room for Linux]]: add the `linux` partition (erases Android's data). Only for dual boot; Linux-only installs skip this.
 4. [[Installation]]: flash the prebuilt image, or build it yourself.
 5. [[Using Linux]]: switching between Linux and Android, updates, first steps.
 
@@ -27,3 +27,12 @@ Changing how the hardware behaves: [[Tinkering]]. How the cameras work: [[Camera
 | Wi-Fi, Bluetooth, USB networking | |
 | GPS (with XTRA assistance, for apps through geoclue) | |
 | Suspend with deep sleep, screen rotation (including the lock screen) | |
+
+## Sources and thanks
+
+Much of this wiki builds on what the community found and shared in the [XDA thread](https://xdaforums.com/t/light-l16-firmware.4403267/) and the [L16 community Discord](https://discord.gg/e3c2wEVDU4). These projects helped a lot too:
+
+- [openlight-camera](https://github.com/ookami125/openlight-camera) by ookami125: Viewfinder is laid out after it
+- [lri-rs](https://github.com/gennyble/lri-rs) by gennyble: reading the LRI format
+- [chiaro](https://github.com/shinf1x/chiaro) by shinf1x: an open replacement for Lumen
+- [Light-L16-Archive](https://github.com/helloavo/Light-L16-Archive) by helloavo: Light's firmware and software, kept available
