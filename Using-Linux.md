@@ -11,7 +11,7 @@ With Linux only, there is no Android to switch to; see [[Installation|Installati
 
 ## SSH
 
-SSH is off on a new install. Change your password first, then:
+SSH lets you use the camera's terminal from your computer, and copy files to and from it. It's off on a new install. Change your password first (anyone who can reach the camera could log in with the default one), then turn it on, now and at every boot:
 
 ```sh
 sudo rc-update add sshd default
@@ -20,13 +20,15 @@ sudo rc-service sshd start
 
 The SSH switch in Settings (System) doesn't work: it only knows systemd, and this runs OpenRC.
 
-With the USB cable plugged in, the camera is at `172.16.42.1`: `ssh user@172.16.42.1`. To log in with a key instead of the password, from your computer:
+With the USB cable plugged in, the camera is at `172.16.42.1`: `ssh user@172.16.42.1`. On Wi-Fi, use the camera's address from its network's details (the gear next to it) in Settings → Wi-Fi.
+
+To log in without typing the password each time, give the camera your computer's SSH key. If you don't have one yet, make it with `ssh-keygen` (press Enter at each question). Then, from your computer:
 
 ```sh
 ssh-copy-id user@172.16.42.1
 ```
 
-On Windows, which has no `ssh-copy-id`, in PowerShell:
+On Windows, which has no `ssh-copy-id`, in PowerShell (if your key is `id_rsa.pub` instead, use that name):
 
 ```powershell
 type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@172.16.42.1 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"

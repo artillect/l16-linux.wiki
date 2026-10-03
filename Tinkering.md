@@ -74,7 +74,7 @@ The shutter button is part of the `gpio-keys` input device (group `video`): a ha
 
 ## Vibration
 
-The DW7800 motor is a force-feedback input device, `dw7800-haptics`. Phosh's feedback (feedbackd) uses it. Any program that plays a rumble effect works; [ffrumble.py](https://github.com/artillect/l16-linux/blob/main/tools/ffrumble.py) plays one:
+The DW7800 motor is a force-feedback input device, `dw7800-haptics`. Phosh's feedback (feedbackd) uses it. Any program that plays a rumble effect works; [ffrumble.py](https://github.com/artillect/l16-linux/blob/main/tools/ffrumble.py) plays one. Give it the motor's node (find it like the strip's, with `grep -l dw7800-haptics /sys/class/input/event*/device/name`), how long to rumble in milliseconds, and optionally a strength from 0 to 65535:
 
 ```sh
 sudo python3 ffrumble.py /dev/input/eventN 200

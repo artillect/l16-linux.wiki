@@ -2,8 +2,9 @@
 
 - [[Flash mode]]
 - [[Unlocking and backups]]
-- [[Making room for Linux]]
-- [[Installation]]
+- [[Making room for Linux]] (to keep Android)
+- [[Dual boot]] (to keep Android)
+- [[Installation]] (to replace Android)
 - [[Using Linux]]
 - [[Tinkering]]
 - [[Camera internals]]

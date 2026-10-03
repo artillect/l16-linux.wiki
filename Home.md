@@ -7,8 +7,8 @@ Mainline Linux and postmarketOS v26.06 (Phosh) on the Light L16 camera, dual-boo
 
 1. [[Flash mode]]: get the camera talking to your computer over fastboot.
 2. [[Unlocking and backups]]: back up, update LightOS to 1.3.5.1, unlock the bootloader, root with Magisk.
-3. [[Making room for Linux]]: add the `linux` partition (erases Android's data). Only for dual boot; Linux-only installs skip this.
-4. [[Installation]]: flash the prebuilt image, or build it yourself.
+3. [[Making room for Linux]]: add the `linux` partition (erases Android's data). Only if you want to keep Android alongside Linux; to replace Android entirely, skip this.
+4. Install: [[Dual boot]] to keep Android alongside Linux, or [[Installation]] to replace Android with Linux.
 5. [[Using Linux]]: switching between Linux and Android, updates, first steps.
 
 Changing how the hardware behaves: [[Tinkering]]. How the cameras work: [[Camera internals]]. Working on the port: [[Development]].
