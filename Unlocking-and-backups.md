@@ -10,7 +10,7 @@ Getting the camera ready takes four steps, in this order:
 > [!IMPORTANT]
 > Do this before installing anything. Light no longer exists, and there is no official way to get the L16's firmware back.
 
-`persist` matters most: it holds factory calibration unique to each camera. Linux also loads its firmware from `modem`, `persist`, `dsp`, `bluetooth` and `system`, so those must stay intact.
+`persist` and `lightcal` matter most: they hold factory calibration unique to each camera, and nothing else has a copy. `lightcal` is the camera modules' calibration, which every photo carries (stock's and this port's); `persist` holds the motion sensors' settings. Linux also loads its firmware from `modem`, `persist`, `dsp`, `bluetooth` and `system`, so those must stay intact.
 
 
 Reading partitions needs root. LightOS runs an old Android 6 kernel, so the [VIKIROOT](https://github.com/hyln9/VIKIROOT/releases/tag/v0.1.1) exploit gives a root shell without changing anything on the camera (method from [this XDA post](https://xdaforums.com/t/light-l16-firmware.4403267/post-87850603)).
@@ -30,14 +30,14 @@ Reading partitions needs root. LightOS runs an old Android 6 kernel, so the [VIK
    ```sh
    dd if=/dev/block/bootdevice/by-name/persist of=/storage/emulated/0/persist.img bs=4m
    ```
-   Do the same for `boot`, `recovery`, `modem`, `system` and every other partition in `/dev/block/bootdevice/by-name/`, then copy the images to your computer with `adb pull`.
+   Do the same for `lightcal`, `boot`, `recovery`, `modem`, `system` and every other partition in `/dev/block/bootdevice/by-name/`, then copy the images to your computer with `adb pull`.
 
 ## 2. Update LightOS to 1.3.5.1
 
 1.3.5.1 is Light's last release, and what this port is built and tested on: Linux loads its firmware from LightOS's partitions. Check your version with `adb shell getprop ro.build.id`; if it says `LightOS-1.3.5.1-118`, skip this step.
 
 > [!WARNING]
-> - **Back up first** (step 1). The update reformats `persist`, where each camera's factory calibration lives, and only writes one sensor settings file back.
+> - **Back up first** (step 1). The update reformats `persist`, where the motion sensors' factory settings live, and only writes one sensor settings file back. It leaves the camera calibration in `lightcal` alone (its files were checked before and after an update).
 > - **No Magisk.** Root can soft-brick the camera during the update. Temporary root (VIKIROOT) is fine: it doesn't change anything.
 > - Do it **before unlocking the bootloader**. That's how it was done here; updating while unlocked is untested.
 > - Charge the battery to at least half. Photos and other data are kept.
