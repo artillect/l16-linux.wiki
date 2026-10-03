@@ -11,6 +11,8 @@ Mainline Linux and postmarketOS v26.06 (Phosh) on the Light L16 camera, dual-boo
 4. Install: [[Dual boot]] to keep Android alongside Linux, or [[Installation]] to replace Android with Linux.
 5. [[Using Linux]]: switching between Linux and Android, updates, first steps.
 
+Stuck, or found a bug? Ask in the [postmarketOS thread](https://discord.com/channels/1152992591256760401/1556041895342375003) on the [L16 community Discord](https://discord.gg/e3c2wEVDU4) (join the server first), or [open an issue](https://github.com/artillect/l16-linux/issues).
+
 Changing how the hardware behaves: [[Tinkering]]. How the cameras work: [[Camera internals]]. Working on the port: [[Development]].
 
 ## Status
