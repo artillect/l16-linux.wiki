@@ -1,7 +1,7 @@
 ## Switching between Linux and Android
 
 - A restart from Linux comes back to Linux.
-- **Reboot to Android** in the app grid starts the stock LightOS.
+- The **Android** quick setting (pull down the top bar) restarts into the stock LightOS.
 - From Android, `adb reboot recovery` starts Linux. So does holding **Shutter** and **Power** with the USB cable unplugged.
 - Powering on normally starts Android.
 

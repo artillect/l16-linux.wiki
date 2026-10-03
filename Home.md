@@ -18,10 +18,12 @@ Changing how the hardware behaves: [[Tinkering]]. How the cameras work: [[Camera
 | Works | Not yet |
 |---|---|
 | Display, touchscreen, GPU (Adreno 530) | Video recording |
-| Cameras: live preview and full 16-module photos | 3.5 mm microphone jack |
-| Touch strip (volume outside the camera app), haptics | GPS |
-| Speaker, front and rear microphones | USB OTG, DisplayPort (ANX7688) |
-| Battery and charging, charging light | Proximity sensor |
+| Cameras: live preview and full 16-module photos (Viewfinder, Lightbox) | 3.5 mm microphone jack |
+| The five proximity sensors around the lenses | USB OTG, DisplayPort (ANX7688) |
+| Touch strip (volume outside the camera app), haptics | Proximity sensor beside the screen |
+| Speaker, front and rear microphones | |
+| Battery and charging, charging light | |
 | Accelerometer, gyroscope, magnetometer, light sensor | |
 | Wi-Fi, Bluetooth, USB networking | |
-| Suspend, screen rotation (including the lock screen) | |
+| GPS (with XTRA assistance, for apps through geoclue) | |
+| Suspend with deep sleep, screen rotation (including the lock screen) | |

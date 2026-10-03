@@ -55,7 +55,7 @@ Other facts:
 
 ```mermaid
 flowchart LR
-    App["l16-camera<br/>(or Snapshot, Megapixels)"]
+    App["Viewfinder (l16-camera)"]
     Gst["GStreamer libcamerasrc"]
     Lc["libcamera: simple pipeline + software ISP"]
     Drv["light-ccb kernel driver"]

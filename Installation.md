@@ -35,7 +35,9 @@ sudo adduser yourname
 for g in $(id -Gn user); do [ "$g" = user ] || sudo addgroup yourname "$g"; done
 # log out, log in as yourname, check that `sudo true` works, then:
 sudo deluser --remove-home user
-``` The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
+```
+
+The first boot grows the root filesystem to the whole partition, and the clock is set once Wi-Fi is connected.
 
 ## Building it yourself
 
