@@ -48,12 +48,14 @@ What these are:
 - `persist`, `lightcal`, `modemst1`, `modemst2`, `fsg`: unique to your camera, with no copy anywhere else. `lightcal` is the camera modules' calibration, `persist` the motion sensors' settings, and `modemst1`, `modemst2` and `fsg` the modem's settings and calibration (GPS runs on the modem).
 - `boot`, `recovery`: Android's kernel and recovery, which you flash back to undo an install.
 
-Everything else (`system`, `modem`, `dsp`, `bluetooth`, the bootloaders and the rest) is the same on every L16 and can be recovered from the 1.3.5.1 update zip, so backing it up is optional. To be thorough anyway, back up every partition except `userdata` (Android's storage, which is where the backups are going). It needs several GB free:
+Everything else (`system`, `modem`, `dsp`, `bluetooth`, the bootloaders and the rest) is the same on every L16 and can be recovered from the 1.3.5.1 update zip, so backing it up is optional. To be thorough anyway, back up every partition except `userdata` (Android's storage, which is where the backups are going). It needs several GB free, and takes a few minutes; it prints each partition's name as it starts copying it:
 
 ```sh
 cd /dev/block/bootdevice/by-name
-for p in *; do [ "$p" = userdata ] || dd if=$p of=/storage/emulated/0/l16-backup/$p.img bs=4m; done
+for p in *; do [ "$p" = userdata ] || { echo "$p"; dd if=$p of=/storage/emulated/0/l16-backup/$p.img bs=4m; }; done
 ```
+
+LightOS's `dd` is too old for `status=progress`, so it can't show progress within a partition. `system` (3 GB) is the slow one; `dd` prints a summary line when each partition finishes.
 
 ## 2. Update LightOS to 1.3.5.1
 
