@@ -11,14 +11,11 @@ With Linux only, there is no Android to switch to; see [[Installation|Installati
 
 ## SSH
 
-SSH lets you use the camera's terminal from your computer, and copy files to and from it. It's off on a new install. Change your password first (anyone who can reach the camera could log in with the default one), then turn it on, now and at every boot:
+SSH lets you use the camera's terminal from your computer, and copy files to and from it. It's off on a new install. Change your password first (anyone who can reach the camera could log in with the default one), then turn it on with the SSH switch in Settings (System). It stays on at every boot. Or, from a terminal:
 
 ```sh
-sudo rc-update add sshd default
-sudo rc-service sshd start
+sudo systemctl enable --now sshd
 ```
-
-The SSH switch in Settings (System) doesn't work: it only knows systemd, and this runs OpenRC.
 
 With the USB cable plugged in, the camera is at `172.16.42.1`: `ssh user@172.16.42.1`. On Wi-Fi, use the camera's address from its network's details (the gear next to it) in Settings → Wi-Fi.
 
@@ -35,6 +32,14 @@ type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@172.16.42.1 "mkdir -p ~/.ss
 ```
 
 After reinstalling, your computer warns that the camera's host key changed. Remove the old one with `ssh-keygen -R 172.16.42.1`.
+
+If you debug the camera with an AI agent or scripts, they'll need root without a password prompt for each command. Once your key works for `user`, copy it to root (it asks for your password once):
+
+```sh
+ssh -t user@172.16.42.1 sudo cp -r .ssh /root/
+```
+
+Then `ssh root@172.16.42.1` logs straight in. Anyone with that key has full control of the camera, so keep it to your own computer.
 
 ## Updates
 

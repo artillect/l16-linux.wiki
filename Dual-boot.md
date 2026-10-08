@@ -60,7 +60,7 @@ You need [pmbootstrap](https://wiki.postmarketos.org/wiki/Pmbootstrap) on Linux 
 git clone https://github.com/artillect/l16-linux
 pmbootstrap init            # channel v26.06; any device for now
 l16-linux/pmaports/sync.sh  # copies the L16 packages into pmbootstrap's pmaports
-pmbootstrap init            # device light-lfc, UI phosh, init system openrc
+pmbootstrap init            # device light-lfc, UI phosh, service manager systemd (the default)
 pmbootstrap install --single-partition
 ```
 

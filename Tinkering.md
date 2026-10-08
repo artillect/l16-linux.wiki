@@ -11,8 +11,7 @@ The light by the shutter button is an RGB LED: `/sys/class/leds/rgb:status`, a m
 The `light-lfc-led` service drives it like stock: blue breathing while charging, solid blue when full, red breathing below 10%. It only writes when the battery state changes. To take the light over, stop the service, and keep it from starting at boot:
 
 ```sh
-sudo rc-service light-lfc-led stop
-sudo rc-update del light-lfc-led
+sudo systemctl disable --now light-lfc-led
 ```
 
 Solid green:
@@ -45,8 +44,7 @@ grep -l "Light L16 touch strip" /sys/class/input/event*/device/name
 Outside the camera app, the `light-lfc-strip-volume` service turns it into volume keys: a tenth of the strip per step, sent as real volume key presses, so Phosh shows its volume display. It stands aside while `l16-camera` runs, which uses the strip for zoom. To use the strip for something else, stop the service:
 
 ```sh
-sudo rc-service light-lfc-strip-volume stop
-sudo rc-update del light-lfc-strip-volume
+sudo systemctl disable --now light-lfc-strip-volume
 ```
 
 A minimal reader, with nothing but Python:

@@ -88,11 +88,11 @@ You need [pmbootstrap](https://wiki.postmarketos.org/wiki/Pmbootstrap) on Linux 
 git clone https://github.com/artillect/l16-linux
 pmbootstrap init            # channel v26.06; any device for now
 l16-linux/pmaports/sync.sh  # copies the L16 packages into pmbootstrap's pmaports
-pmbootstrap init            # device light-lfc, UI phosh, init system openrc
+pmbootstrap init            # device light-lfc, UI phosh, service manager systemd (the default)
 pmbootstrap install --single-partition
 ```
 
-Only OpenRC is supported so far. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto a partition. Then, in [[Flash mode]]:
+Only systemd is supported: 0.1.x ran OpenRC, which the port no longer supports from 0.2.0 on. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto a partition. Then, in [[Flash mode]]:
 
 > [!CAUTION]
 > As with the prebuilt image, **this erases Android** (its storage and its kernel) and any Linux already installed here. Have your backups on your computer first.
