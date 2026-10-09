@@ -92,7 +92,7 @@ pmbootstrap init            # device light-lfc, UI phosh, service manager system
 pmbootstrap install --single-partition
 ```
 
-Only systemd is supported: 0.1.x ran OpenRC, which the port no longer supports from 0.2.0 on. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto a partition. Then, in [[Flash mode]]:
+systemd with Phosh is what's tested and released. OpenRC (for a UI that defaults to it, such as Sxmo or Sway) and UIs other than Phosh are community-supported: the L16's services come in OpenRC versions too, installed automatically on an OpenRC system, but nobody tests them before a release, and things made for Phosh (Viewfinder staying in landscape, the Android quick setting) won't work elsewhere. Reports and fixes are welcome. `--single-partition` has nothing to do with single or dual boot: it makes pmbootstrap produce one bare filesystem instead of a disk image with its own partition table, so that it can be flashed straight onto a partition. Then, in [[Flash mode]]:
 
 > [!CAUTION]
 > As with the prebuilt image, **this erases Android** (its storage and its kernel) and any Linux already installed here. Have your backups on your computer first.
